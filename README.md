@@ -626,3 +626,117 @@ ETL_PROJECT_ODS16_CORTE2/
 ├── Dockerfile
 ├── requirements-docker.txt
 └── README.md
+
+# 20. Modelo Dimensional Final
+
+    DIM_TIME {
+        int time_key PK
+        date full_date
+        int year
+        int month
+        int day
+        int quarter
+    }
+
+    DIM_ENTITY {
+        int entity_key PK
+        string entity_match_key
+        string entity_name
+        string entity_nit
+        string entity_sector
+        string entity_branch
+        string entity_department
+        string entity_city
+        boolean appears_in_tvec
+        boolean appears_in_secop
+    }
+
+    DIM_SUPPLIER {
+        int supplier_key PK
+        string supplier_match_key
+        string supplier_name
+        string supplier_nit
+        string supplier_economic_activity
+        string supplier_department
+        string supplier_city
+        boolean appears_in_tvec
+        boolean appears_in_secop
+    }
+
+    DIM_STATUS {
+        int status_key PK
+        string status_name
+    }
+
+    DIM_AGGREGATION {
+        int aggregation_key PK
+        string aggregation_name
+    }
+
+    DIM_LOCATION {
+        int location_key PK
+        string city
+        string department
+    }
+
+    DIM_CONTRACTING_MODALITY {
+        int modality_key PK
+        string contracting_modality
+    }
+
+    DIM_CONTRACT_TYPE {
+        int contract_type_key PK
+        string contract_type
+        string contract_subtype
+    }
+
+    FACT_PURCHASE_ORDER {
+        string purchase_order_key PK
+        string order_id
+        string order_reference
+        int time_key FK
+        int entity_key FK
+        int supplier_key FK
+        int status_key FK
+        int aggregation_key FK
+        int location_key FK
+        numeric order_value
+    }
+
+    FACT_SECOP_PROCESS {
+        string secop_process_key PK
+        string process_id
+        string process_reference
+        int time_key FK
+        int entity_key FK
+        int supplier_key FK
+        int status_key FK
+        int modality_key FK
+        int contract_type_key FK
+        numeric base_price
+        numeric awarded_value
+        string adjudicated
+    }
+
+    DIM_TIME ||--o{ FACT_PURCHASE_ORDER : fecha_orden
+    DIM_ENTITY ||--o{ FACT_PURCHASE_ORDER : entidad
+    DIM_SUPPLIER ||--o{ FACT_PURCHASE_ORDER : proveedor
+    DIM_STATUS ||--o{ FACT_PURCHASE_ORDER : estado
+    DIM_AGGREGATION ||--o{ FACT_PURCHASE_ORDER : agregacion
+    DIM_LOCATION ||--o{ FACT_PURCHASE_ORDER : ubicacion
+
+    DIM_TIME ||--o{ FACT_SECOP_PROCESS : fecha_publicacion
+    DIM_ENTITY ||--o{ FACT_SECOP_PROCESS : entidad
+    DIM_SUPPLIER ||--o{ FACT_SECOP_PROCESS : proveedor
+    DIM_STATUS ||--o{ FACT_SECOP_PROCESS : estado
+    DIM_CONTRACTING_MODALITY ||--o{ FACT_SECOP_PROCESS : modalidad
+    DIM_CONTRACT_TYPE ||--o{ FACT_SECOP_PROCESS : tipo_contrato
+```
+Este modelo dimensional final extiende la solución de la primera entrega y queda compuesto por dos tablas de hechos y ocho dimensiones compartidas o especializadas.  
+
+- `fact_purchase_order` representa la perspectiva operativa de órdenes de compra provenientes de TVEC.  
+- `fact_secop_process` representa la perspectiva de procesos contractuales provenientes de SECOP II.  
+
+Las dimensiones comunes (`dim_time`, `dim_entity`, `dim_supplier` y `dim_status`) permiten analizar ambas fuentes desde una lógica integrada, mientras que las dimensiones `dim_aggregation`, `dim_location`, `dim_contracting_modality` y `dim_contract_type` aportan contexto específico según la naturaleza de cada hecho.  
+
+Esta estructura permite analizar el comportamiento de compra pública desde dos niveles distintos pero complementarios: ejecución de órdenes y comportamiento contractual.
