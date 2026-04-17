@@ -1,0 +1,27 @@
+{
+    "input_files": {
+        "tvec": "data/staging/tvec_orders_transformed.csv",
+        "secop": "data/staging/secop_processes_transformed.csv"
+    },
+    "dimension_row_counts": {
+        "dim_time": 4604,
+        "dim_entity": 5950,
+        "dim_supplier": 4921,
+        "dim_status": 15,
+        "dim_aggregation": 239,
+        "dim_location": 2813,
+        "dim_contracting_modality": 48,
+        "dim_contract_type": 25
+    },
+    "output_files": {
+        "dim_time": "data/processed/dw/dim_time.csv",
+        "dim_entity": "data/processed/dw/dim_entity.csv",
+        "dim_supplier": "data/processed/dw/dim_supplier.csv",
+        "dim_status": "data/processed/dw/dim_status.csv",
+        "dim_aggregation": "data/processed/dw/dim_aggregation.csv",
+        "dim_location": "data/processed/dw/dim_location.csv",
+        "dim_contracting_modality": "data/processed/dw/dim_contracting_modality.csv",
+        "dim_contract_type": "data/processed/dw/dim_contract_type.csv"
+    },
+    "modeling_decision": "The dimensional model uses conformed dimensions to integrate TVEC and SECOP II. This preserves the original TVEC purchase order grain and adds SECOP II as a second fact source."
+}

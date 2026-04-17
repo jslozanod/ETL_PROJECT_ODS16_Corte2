@@ -1,0 +1,56 @@
+{
+    "integration_strategy": "Conformed dimensions based on entity, supplier and time attributes. The project does not force a row-level merge because TVEC purchase orders and SECOP II processes have different business grains.",
+    "source_row_counts": {
+        "tvec_rows": 160783,
+        "secop_rows": 49567
+    },
+    "diagnostics": {
+        "tvec_entity_nit_non_null": 150570,
+        "secop_entity_nit_non_null": 49567,
+        "tvec_supplier_nit_non_null": 128859,
+        "secop_supplier_nit_non_null": 1933,
+        "tvec_unique_entity_nit": 1877,
+        "secop_unique_entity_nit": 4778,
+        "tvec_unique_supplier_nit": 1128,
+        "secop_unique_supplier_nit": 1256,
+        "tvec_unique_entity_names": 2839,
+        "secop_unique_entity_names": 5030,
+        "tvec_unique_supplier_names": 1374,
+        "secop_unique_supplier_names": 3663
+    },
+    "entity_integration": {
+        "tvec_unique_entity_keys": 2391,
+        "secop_unique_entity_keys": 4778,
+        "matched_entity_keys": 1219,
+        "entity_match_rate_over_tvec": 50.98,
+        "entity_match_rate_over_secop": 25.51,
+        "matched_entity_names": 322,
+        "entity_name_match_rate_over_tvec": 11.34,
+        "entity_name_match_rate_over_secop": 6.4,
+        "output_file": "data/staging/entity_integration_matches.csv"
+    },
+    "supplier_integration": {
+        "tvec_unique_supplier_keys": 1353,
+        "secop_unique_supplier_keys": 3664,
+        "matched_supplier_keys": 96,
+        "supplier_match_rate_over_tvec": 7.1,
+        "supplier_match_rate_over_secop": 2.62,
+        "matched_supplier_names": 103,
+        "supplier_name_match_rate_over_tvec": 7.5,
+        "supplier_name_match_rate_over_secop": 2.81,
+        "output_file": "data/staging/supplier_integration_matches.csv"
+    },
+    "design_decision": {
+        "reason": "A direct one-to-one merge was avoided because the two datasets represent different business events. TVEC is modeled at purchase order level, while SECOP II is modeled at contracting process level.",
+        "matching_priority": [
+            "NIT-based matching through entity_match_key and supplier_match_key",
+            "Normalized name matching as a diagnostic fallback",
+            "Temporal attributes used later through shared dim_time"
+        ],
+        "modeling_impact": [
+            "Preserve fact_purchase_order for TVEC",
+            "Create fact_secop_process for SECOP II",
+            "Share conformed dimensions such as dim_entity, dim_supplier and dim_time"
+        ]
+    }
+}

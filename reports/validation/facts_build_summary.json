@@ -1,0 +1,66 @@
+{
+    "input_files": {
+        "tvec": "data/staging/tvec_orders_transformed.csv",
+        "secop": "data/staging/secop_processes_transformed.csv"
+    },
+    "output_files": {
+        "fact_purchase_order": "data/processed/dw/fact_purchase_order.csv",
+        "fact_secop_process": "data/processed/dw/fact_secop_process.csv"
+    },
+    "fact_purchase_order": {
+        "rows": 160783,
+        "columns": 16,
+        "duplicated_business_keys": 0,
+        "nulls_by_column": {
+            "purchase_order_key": 0,
+            "order_id": 0,
+            "order_reference": 131,
+            "order_date_key": 0,
+            "expiration_date_key": 16,
+            "entity_key": 0,
+            "supplier_key": 0,
+            "status_key": 0,
+            "aggregation_key": 116,
+            "location_key": 2,
+            "order_year": 0,
+            "order_month": 0,
+            "order_day": 0,
+            "order_value": 0,
+            "post_conflict": 0,
+            "obligated_entity": 1798
+        }
+    },
+    "fact_secop_process": {
+        "rows": 49567,
+        "columns": 21,
+        "duplicated_business_keys": 0,
+        "nulls_by_column": {
+            "secop_process_key": 0,
+            "process_id": 0,
+            "process_reference": 0,
+            "publication_date_key": 0,
+            "award_date_key": 45047,
+            "entity_key": 0,
+            "supplier_key": 0,
+            "status_key": 0,
+            "entity_location_key": 0,
+            "supplier_location_key": 0,
+            "modality_key": 0,
+            "contract_type_key": 0,
+            "publication_year": 0,
+            "publication_month": 0,
+            "publication_day": 0,
+            "base_price": 0,
+            "awarded_value": 0,
+            "adjudicated": 0,
+            "award_id": 0,
+            "category_code": 0,
+            "process_url": 0
+        }
+    },
+    "grain": {
+        "fact_purchase_order": "One row represents one TVEC purchase order.",
+        "fact_secop_process": "One row represents one SECOP II contracting process."
+    },
+    "design_decision": "The project builds two fact tables because TVEC and SECOP II have different business grains. Both facts share conformed dimensions such as entity, supplier, time, status and location."
+}

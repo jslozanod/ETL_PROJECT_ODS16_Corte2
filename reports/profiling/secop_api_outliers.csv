@@ -1,0 +1,3 @@
+﻿column,valid_numeric_values,lower_limit,upper_limit,outlier_count
+precio_base,50000,-43395866.625,88326444.375,6740
+valor_total_adjudicacion,50000,0.0,0.0,4721

@@ -1,0 +1,23 @@
+﻿column,data_type,unique_values
+Año,float64,14
+Identificador de la Orden,object,160784
+Rama de la Entidad,object,5
+Orden de la Entidad,object,3
+Sector de la Entidad,object,26
+Entidad,object,2839
+Solicitante,object,12026
+Fecha,object,3727
+Fecha vence,object,4438
+Proveedor,object,1412
+Estado,object,6
+Solicitud,float64,151878
+Items,object,101682
+Total,object,138376
+Agregacion,object,254
+Ciudad,object,2342
+Entidad Obigada,object,3
+EsPostconflicto,object,1
+NIT Proveedor,object,1129
+Actividad Economica Proveedor,object,202
+NIT Entidad,object,1879
+ID Entidad,object,2833

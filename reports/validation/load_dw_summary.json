@@ -1,0 +1,55 @@
+{
+    "schema": "dw",
+    "tables_loaded": {
+        "dim_time": {
+            "file_path": "data/processed/dw/dim_time.csv",
+            "rows_loaded": 4604,
+            "columns_loaded": 8
+        },
+        "dim_entity": {
+            "file_path": "data/processed/dw/dim_entity.csv",
+            "rows_loaded": 5950,
+            "columns_loaded": 12
+        },
+        "dim_supplier": {
+            "file_path": "data/processed/dw/dim_supplier.csv",
+            "rows_loaded": 4921,
+            "columns_loaded": 10
+        },
+        "dim_status": {
+            "file_path": "data/processed/dw/dim_status.csv",
+            "rows_loaded": 15,
+            "columns_loaded": 3
+        },
+        "dim_aggregation": {
+            "file_path": "data/processed/dw/dim_aggregation.csv",
+            "rows_loaded": 239,
+            "columns_loaded": 2
+        },
+        "dim_location": {
+            "file_path": "data/processed/dw/dim_location.csv",
+            "rows_loaded": 2813,
+            "columns_loaded": 4
+        },
+        "dim_contracting_modality": {
+            "file_path": "data/processed/dw/dim_contracting_modality.csv",
+            "rows_loaded": 48,
+            "columns_loaded": 3
+        },
+        "dim_contract_type": {
+            "file_path": "data/processed/dw/dim_contract_type.csv",
+            "rows_loaded": 25,
+            "columns_loaded": 3
+        },
+        "fact_purchase_order": {
+            "file_path": "data/processed/dw/fact_purchase_order.csv",
+            "rows_loaded": 160783,
+            "columns_loaded": 16
+        },
+        "fact_secop_process": {
+            "file_path": "data/processed/dw/fact_secop_process.csv",
+            "rows_loaded": 49567,
+            "columns_loaded": 21
+        }
+    }
+}

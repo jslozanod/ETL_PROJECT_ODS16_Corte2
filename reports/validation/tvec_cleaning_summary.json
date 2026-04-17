@@ -1,0 +1,44 @@
+{
+    "source": "TVEC primary dataset",
+    "input_path": "data/raw/tienda_estado_colombiano.csv",
+    "output_path": "data/processed/tvec_clean_v2.csv",
+    "initial_rows": 160784,
+    "final_rows": 160784,
+    "removed_duplicate_rows": 0,
+    "initial_columns": 22,
+    "final_columns": 22,
+    "text_columns_cleaned": [
+        "identificador_de_la_orden",
+        "rama_de_la_entidad",
+        "orden_de_la_entidad",
+        "sector_de_la_entidad",
+        "entidad",
+        "solicitante",
+        "fecha",
+        "fecha_vence",
+        "proveedor",
+        "estado",
+        "items",
+        "total",
+        "agregacion",
+        "ciudad",
+        "entidad_obigada",
+        "espostconflicto",
+        "nit_proveedor",
+        "actividad_economica_proveedor",
+        "nit_entidad",
+        "id_entidad"
+    ],
+    "nit_columns_cleaned": [
+        "nit_proveedor",
+        "nit_entidad"
+    ],
+    "date_columns_cleaned": [
+        "fecha",
+        "fecha_vence"
+    ],
+    "money_columns_cleaned": [
+        "total"
+    ],
+    "columns_with_nulls_after_cleaning": 9
+}

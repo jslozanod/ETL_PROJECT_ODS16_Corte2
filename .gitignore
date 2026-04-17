@@ -1,0 +1,37 @@
+# Entorno y secretos
+.env
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Carpeta vieja que ya no usamos
+app/
+
+# Datos crudos e intermedios
+data/raw/*
+!data/raw/.gitkeep
+
+data/api/*
+!data/api/.gitkeep
+
+data/staging/*
+!data/staging/.gitkeep
+
+# Mantener exports finales del DW para el dashboard
+data/processed/*.csv
+!data/processed/dw/

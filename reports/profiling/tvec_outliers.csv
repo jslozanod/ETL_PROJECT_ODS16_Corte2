@@ -1,0 +1,3 @@
+﻿column,valid_values,lower_limit,upper_limit,outlier_count
+Año,160784,2.013,2.029,0
+Solicitud,160784,-137.76462500000002,405.460375,148

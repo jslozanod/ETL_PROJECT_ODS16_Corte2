@@ -1,0 +1,278 @@
+{
+    "tool": "Great Expectations",
+    "validation_stage": "After transformation and before load",
+    "critical_rule_behavior": "Critical failures stop the pipeline.",
+    "non_critical_rule_behavior": "Non-critical failures are logged for review.",
+    "pipeline_should_stop": false,
+    "tables_validated": 5,
+    "results": [
+        {
+            "table": "dim_time",
+            "path": "data/processed/dw/dim_time.csv",
+            "rows": 4604,
+            "columns": 8,
+            "critical_success": true,
+            "non_critical_success": true,
+            "critical_results": [
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "date_key",
+                    "success": true,
+                    "justification": "date_key is required to connect facts with dim_time.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_be_unique",
+                    "column": "date_key",
+                    "success": true,
+                    "justification": "Each date_key must be unique in dim_time.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "date",
+                    "success": true,
+                    "justification": "The date column is mandatory for temporal analysis.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                }
+            ],
+            "non_critical_results": [
+                {
+                    "expectation": "expect_column_values_to_be_between",
+                    "column": "month",
+                    "success": true,
+                    "justification": "Month must be between 1 and 12.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                }
+            ]
+        },
+        {
+            "table": "dim_entity",
+            "path": "data/processed/dw/dim_entity.csv",
+            "rows": 5950,
+            "columns": 12,
+            "critical_success": true,
+            "non_critical_success": true,
+            "critical_results": [
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "entity_key",
+                    "success": true,
+                    "justification": "entity_key is the surrogate key of dim_entity.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_be_unique",
+                    "column": "entity_key",
+                    "success": true,
+                    "justification": "entity_key must be unique.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "entity_match_key",
+                    "success": true,
+                    "justification": "entity_match_key is required for integration logic.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                }
+            ],
+            "non_critical_results": [
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "entity_name",
+                    "success": true,
+                    "justification": "entity_name improves interpretability in analytics.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                }
+            ]
+        },
+        {
+            "table": "dim_supplier",
+            "path": "data/processed/dw/dim_supplier.csv",
+            "rows": 4921,
+            "columns": 10,
+            "critical_success": true,
+            "non_critical_success": true,
+            "critical_results": [
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "supplier_key",
+                    "success": true,
+                    "justification": "supplier_key is the surrogate key of dim_supplier.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_be_unique",
+                    "column": "supplier_key",
+                    "success": true,
+                    "justification": "supplier_key must be unique.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "supplier_match_key",
+                    "success": true,
+                    "justification": "supplier_match_key is required for integration logic.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                }
+            ],
+            "non_critical_results": [
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "supplier_name",
+                    "success": true,
+                    "justification": "supplier_name is important for business interpretation.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                }
+            ]
+        },
+        {
+            "table": "fact_purchase_order",
+            "path": "data/processed/dw/fact_purchase_order.csv",
+            "rows": 160783,
+            "columns": 16,
+            "critical_success": true,
+            "non_critical_success": false,
+            "critical_results": [
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "purchase_order_key",
+                    "success": true,
+                    "justification": "purchase_order_key preserves the grain of TVEC.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_be_unique",
+                    "column": "purchase_order_key",
+                    "success": true,
+                    "justification": "There must be no duplicated purchase order grain.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "entity_key",
+                    "success": true,
+                    "justification": "Each purchase order must be linked to an entity.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "order_date_key",
+                    "success": true,
+                    "justification": "Each purchase order must be linked to time.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_be_between",
+                    "column": "order_value",
+                    "success": true,
+                    "justification": "Order value cannot be negative.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                }
+            ],
+            "non_critical_results": [
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "supplier_key",
+                    "success": true,
+                    "justification": "Supplier can be incomplete in some public records.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "location_key",
+                    "success": false,
+                    "justification": "Location improves analysis but may be incomplete.",
+                    "unexpected_count": 2,
+                    "unexpected_percent": 0.0012439126027005342
+                }
+            ]
+        },
+        {
+            "table": "fact_secop_process",
+            "path": "data/processed/dw/fact_secop_process.csv",
+            "rows": 49567,
+            "columns": 21,
+            "critical_success": true,
+            "non_critical_success": false,
+            "critical_results": [
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "secop_process_key",
+                    "success": true,
+                    "justification": "secop_process_key preserves the grain of SECOP II.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_be_unique",
+                    "column": "secop_process_key",
+                    "success": true,
+                    "justification": "There must be no duplicated SECOP process grain.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "entity_key",
+                    "success": true,
+                    "justification": "Each SECOP process must be linked to an entity.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "publication_date_key",
+                    "success": true,
+                    "justification": "Each SECOP process must be linked to publication date.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_be_between",
+                    "column": "base_price",
+                    "success": true,
+                    "justification": "Base price cannot be negative.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                }
+            ],
+            "non_critical_results": [
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "supplier_key",
+                    "success": true,
+                    "justification": "Supplier may be incomplete in SECOP II.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "award_date_key",
+                    "success": false,
+                    "justification": "Award date may be missing for not-awarded processes.",
+                    "unexpected_count": 45047,
+                    "unexpected_percent": 90.88102971735226
+                }
+            ]
+        }
+    ]
+}

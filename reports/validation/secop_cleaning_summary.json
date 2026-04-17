@@ -1,0 +1,46 @@
+{
+    "source": "SECOP II API",
+    "input_path": "data/api/secop_processes_raw.csv",
+    "output_path": "data/processed/secop_processes_clean.csv",
+    "initial_rows": 50000,
+    "final_rows": 50000,
+    "removed_duplicate_rows": 0,
+    "initial_columns": 58,
+    "final_columns": 58,
+    "date_columns_cleaned": [
+        "fecha_de_publicacion_del",
+        "fecha_de_ultima_publicaci",
+        "fecha_de_publicacion_fase_3",
+        "fecha_de_recepcion_de",
+        "fecha_de_apertura_de_respuesta",
+        "fecha_de_apertura_efectiva",
+        "fecha_adjudicacion",
+        "fecha_de_publicacion_fase_2",
+        "fecha_de_publicacion",
+        "fecha_de_publicacion_fase_1"
+    ],
+    "money_columns_cleaned": [
+        "precio_base",
+        "valor_total_adjudicacion"
+    ],
+    "important_columns_reviewed": [
+        "entidad",
+        "nit_entidad",
+        "departamento_entidad",
+        "ciudad_entidad",
+        "modalidad_de_contratacion",
+        "estado_del_procedimiento",
+        "nombre_del_proveedor",
+        "nit_del_proveedor_adjudicado"
+    ],
+    "nulls_in_important_columns": {
+        "entidad": 0,
+        "nit_entidad": 0,
+        "departamento_entidad": 0,
+        "ciudad_entidad": 0,
+        "modalidad_de_contratacion": 0,
+        "estado_del_procedimiento": 0,
+        "nombre_del_proveedor": 0,
+        "nit_del_proveedor_adjudicado": 0
+    }
+}

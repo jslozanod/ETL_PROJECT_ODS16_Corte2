@@ -1,0 +1,4 @@
+secop_api:
+  endpoint: "https://www.datos.gov.co/resource/p6dx-8zbt.json"
+  limit: 50000
+  output_path: "data/api/secop_processes_raw.csv"

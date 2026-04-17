@@ -1,0 +1,19 @@
+{
+    "source": "SECOP II API",
+    "input_path": "data/api/secop_processes_raw.csv",
+    "total_rows": 50000,
+    "total_columns": 58,
+    "duplicate_rows": 0,
+    "columns_with_nulls": 13,
+    "possible_numeric_columns_analyzed_for_outliers": [
+        "precio_base",
+        "valor_total_adjudicacion"
+    ],
+    "output_files": {
+        "null_analysis": "reports/profiling/secop_api_nulls.csv",
+        "data_types": "reports/profiling/secop_api_data_types.csv",
+        "duplicates": "reports/profiling/secop_api_duplicates.csv",
+        "outliers": "reports/profiling/secop_api_outliers.csv",
+        "format_issues": "reports/profiling/secop_api_format_issues.csv"
+    }
+}
