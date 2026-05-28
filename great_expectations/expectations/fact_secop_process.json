@@ -1,0 +1,70 @@
+{
+    "expectation_suite_name": "fact_secop_process_suite",
+    "data_asset_type": null,
+    "meta": {
+        "great_expectations_version": "1.x",
+        "notes": "Suite de validación para fact_secop_process. Grain: un proceso de contratación SECOP II. ~50 000 filas. Fuente: API datos.gov.co/resource/p6dx-8zbt.json."
+    },
+    "expectations": [
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "secop_process_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "secop_process_key es la clave de negocio que identifica cada proceso SECOP II. Nulos indicarían pérdida del grain."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_unique",
+            "kwargs": { "column": "secop_process_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "No puede haber dos procesos con el mismo secop_process_key. Duplicados indicarían extracción doble de la API."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "entity_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "Cada proceso de contratación debe estar vinculado a una entidad pública. FK requerido para análisis por entidad."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "publication_date_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "La fecha de publicación es obligatoria en SECOP II. Sin ella no se puede unir con dim_time."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_between",
+            "kwargs": {
+                "column": "base_price",
+                "min_value": 0,
+                "max_value": null
+            },
+            "meta": {
+                "criticality": "critical",
+                "justification": "El precio base del proceso no puede ser negativo. Un valor negativo indica un error en la API fuente."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "supplier_key" },
+            "meta": {
+                "criticality": "non_critical",
+                "justification": "El proveedor puede estar vacío en procesos que aún no han sido adjudicados (adjudicated=false)."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "award_date_key" },
+            "meta": {
+                "criticality": "non_critical",
+                "justification": "La fecha de adjudicación puede estar vacía para procesos en curso o desiertos. No es bloqueo crítico."
+            }
+        }
+    ]
+}

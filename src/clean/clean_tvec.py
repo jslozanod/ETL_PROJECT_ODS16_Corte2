@@ -93,7 +93,7 @@ def clean_money(value):
 
 
 def clean_tvec():
-    print("Starting TVEC cleaning...")
+    print("Limpiando TVEC...")
 
     os.makedirs("data/processed", exist_ok=True)
     os.makedirs("reports/validation", exist_ok=True)
@@ -143,7 +143,7 @@ def clean_tvec():
     df.to_csv(OUTPUT_PATH, index=False, encoding="utf-8-sig")
 
     summary = {
-        "source": "TVEC primary dataset",
+        "fuente": "Dataset principal TVEC",
         "input_path": input_path,
         "output_path": OUTPUT_PATH,
         "initial_rows": int(initial_rows),
@@ -161,13 +161,10 @@ def clean_tvec():
     with open(REPORT_PATH, "w", encoding="utf-8") as file:
         json.dump(summary, file, indent=4, ensure_ascii=False, default=str)
 
-    print("TVEC cleaning completed successfully.")
-    print(f"Input file: {input_path}")
-    print(f"Initial rows: {initial_rows}")
-    print(f"Final rows: {final_rows}")
-    print(f"Removed duplicate rows: {duplicate_rows_before}")
-    print(f"Clean file saved in: {OUTPUT_PATH}")
-    print(f"Cleaning summary saved in: {REPORT_PATH}")
+    print("TVEC limpio.")
+    print(f"Filas entrada: {initial_rows} → salida: {final_rows}")
+    print(f"Duplicados eliminados: {duplicate_rows_before}")
+    print(f"Archivo limpio: {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":

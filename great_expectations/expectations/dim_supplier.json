@@ -1,0 +1,42 @@
+{
+    "expectation_suite_name": "dim_supplier_suite",
+    "data_asset_type": null,
+    "meta": {
+        "great_expectations_version": "1.x",
+        "notes": "Suite de validación para dim_supplier. Dimensión conformada: proveedores de TVEC y SECOP II integrados por supplier_match_key (NIT estandarizado)."
+    },
+    "expectations": [
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "supplier_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "supplier_key es la clave sustituta. Requerida para unir proveedores con fact_purchase_order y fact_secop_process."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_unique",
+            "kwargs": { "column": "supplier_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "Cada proveedor debe tener una sola fila en la dimensión. Duplicados afectarían el análisis de concentración por proveedor."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "supplier_match_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "supplier_match_key es la clave de negocio para deduplicar proveedores entre TVEC y SECOP II."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "supplier_name" },
+            "meta": {
+                "criticality": "non_critical",
+                "justification": "supplier_name es importante para el análisis de contratos, pero puede estar incompleto en algunos registros."
+            }
+        }
+    ]
+}

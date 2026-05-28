@@ -35,3 +35,7 @@ data/staging/*
 # Mantener exports finales del DW para el dashboard
 data/processed/*.csv
 !data/processed/dw/
+
+# Archivos generados automáticamente / muy pesados
+repomix-output.xml
+*.xml

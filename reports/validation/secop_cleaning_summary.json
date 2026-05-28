@@ -1,10 +1,10 @@
 {
-    "source": "SECOP II API",
+    "fuente": "API SECOP II",
     "input_path": "data/api/secop_processes_raw.csv",
     "output_path": "data/processed/secop_processes_clean.csv",
     "initial_rows": 50000,
-    "final_rows": 50000,
-    "removed_duplicate_rows": 0,
+    "final_rows": 49245,
+    "removed_duplicate_rows": 755,
     "initial_columns": 58,
     "final_columns": 58,
     "date_columns_cleaned": [

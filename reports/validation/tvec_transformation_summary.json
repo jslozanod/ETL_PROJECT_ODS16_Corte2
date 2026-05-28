@@ -1,5 +1,5 @@
 {
-    "source": "TVEC primary dataset",
+    "fuente": "Dataset principal TVEC",
     "input_path": "data/processed/tvec_clean_v2.csv",
     "output_path": "data/staging/tvec_orders_transformed.csv",
     "source_rows": 160784,

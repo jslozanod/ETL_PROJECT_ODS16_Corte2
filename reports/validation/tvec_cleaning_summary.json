@@ -1,5 +1,5 @@
 {
-    "source": "TVEC primary dataset",
+    "fuente": "Dataset principal TVEC",
     "input_path": "data/raw/tienda_estado_colombiano.csv",
     "output_path": "data/processed/tvec_clean_v2.csv",
     "initial_rows": 160784,

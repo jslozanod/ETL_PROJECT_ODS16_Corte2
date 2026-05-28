@@ -301,7 +301,7 @@ def validate_fact_summary(fact_df, fact_name, business_key):
 
 
 def build_facts():
-    print("Starting fact tables build...")
+    print("Construyendo tablas de hechos...")
 
     os.makedirs(DW_DIR, exist_ok=True)
     os.makedirs("reports/validation", exist_ok=True)
@@ -367,38 +367,26 @@ def build_facts():
             "secop_process_key"
         ),
         "grain": {
-            "fact_purchase_order": "One row represents one TVEC purchase order.",
-            "fact_secop_process": "One row represents one SECOP II contracting process."
+            "fact_purchase_order": "Una fila = una orden de compra TVEC.",
+            "fact_secop_process": "Una fila = un proceso de contratación SECOP II."
         },
-        "design_decision": (
-            "The project builds two fact tables because TVEC and SECOP II have different "
-            "business grains. Both facts share conformed dimensions such as entity, supplier, "
-            "time, status and location."
+        "nota": (
+            "Dos facts separadas porque los granos son distintos. "
+            "Las dimensiones conformadas (entity, supplier, time, location) las conectan."
         )
     }
 
     with open(REPORT_PATH, "w", encoding="utf-8") as file:
         json.dump(summary, file, indent=4, ensure_ascii=False, default=str)
 
-    print("Fact tables build completed successfully.")
-    print("")
-    print("FACT ROW COUNTS")
-    print(f"fact_purchase_order: {len(fact_purchase_order)}")
-    print(f"fact_secop_process: {len(fact_secop_process)}")
-    print("")
-    print("DUPLICATED BUSINESS KEYS")
-    print(
-        "fact_purchase_order:",
-        summary["fact_purchase_order"]["duplicated_business_keys"]
-    )
-    print(
-        "fact_secop_process:",
-        summary["fact_secop_process"]["duplicated_business_keys"]
-    )
-    print("")
-    print(f"Fact purchase order saved in: {FACT_PURCHASE_ORDER_PATH}")
-    print(f"Fact SECOP process saved in: {FACT_SECOP_PROCESS_PATH}")
-    print(f"Summary saved in: {REPORT_PATH}")
+    print("Facts listas.")
+    print(f"  fact_purchase_order: {len(fact_purchase_order)} filas")
+    print(f"  fact_secop_process: {len(fact_secop_process)} filas")
+    # verificar duplicados — si hay algo raro acá hay que revisar el hash key
+    print(f"  claves duplicadas purchase_order: {summary['fact_purchase_order']['duplicated_business_keys']}")
+    print(f"  claves duplicadas secop_process: {summary['fact_secop_process']['duplicated_business_keys']}")
+    print(f"Guardado en: {FACT_PURCHASE_ORDER_PATH} y {FACT_SECOP_PROCESS_PATH}")
+    print(f"Resumen en: {REPORT_PATH}")
 
 
 if __name__ == "__main__":

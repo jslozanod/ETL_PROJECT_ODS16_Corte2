@@ -298,7 +298,7 @@ def save_dimension(df, filename):
 
 
 def build_dimensions():
-    print("Starting dimensional model build...")
+    print("Construyendo dimensiones...")
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs("reports/validation", exist_ok=True)
@@ -342,24 +342,21 @@ def build_dimensions():
             "dim_contract_type": int(len(dim_contract_type))
         },
         "output_files": output_files,
-        "modeling_decision": (
-            "The dimensional model uses conformed dimensions to integrate TVEC and SECOP II. "
-            "This preserves the original TVEC purchase order grain and adds SECOP II as a second fact source."
+        "nota": (
+            "Dimensiones conformadas para que TVEC y SECOP II puedan compartir "
+            "dim_entity, dim_supplier, dim_time y dim_location sin duplicar registros."
         )
     }
 
     with open(REPORT_PATH, "w", encoding="utf-8") as file:
         json.dump(summary, file, indent=4, ensure_ascii=False, default=str)
 
-    print("Dimensional model build completed successfully.")
-    print("")
-    print("DIMENSION ROW COUNTS")
+    print("Dimensiones listas. Conteo de filas:")
     for name, count in summary["dimension_row_counts"].items():
-        print(f"{name}: {count}")
+        print(f"  {name}: {count}")
 
-    print("")
-    print(f"Dimensions saved in: {OUTPUT_DIR}")
-    print(f"Summary saved in: {REPORT_PATH}")
+    print(f"CSVs en: {OUTPUT_DIR}")
+    print(f"Resumen en: {REPORT_PATH}")
 
 
 if __name__ == "__main__":

@@ -100,7 +100,7 @@ def detect_format_issues(df):
 
 
 def profile_tvec():
-    print("Starting TVEC profiling...")
+    print("Perfilando TVEC...")
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -137,31 +137,30 @@ def profile_tvec():
     format_df.to_csv(FORMAT_PATH, index=False, encoding="utf-8-sig")
 
     summary = {
-        "source": "TVEC primary dataset",
+        "fuente": "Dataset principal TVEC",
         "input_path": input_path,
         "total_rows": int(total_rows),
         "total_columns": int(total_columns),
         "duplicate_rows": duplicate_rows,
         "columns_with_nulls": int((df.isna().sum() > 0).sum()),
-        "output_files": {
-            "null_analysis": NULLS_PATH,
-            "data_types": TYPES_PATH,
-            "duplicates": DUPLICATES_PATH,
+        "archivos_generados": {
+            "analisis_nulos": NULLS_PATH,
+            "tipos_de_datos": TYPES_PATH,
+            "duplicados": DUPLICATES_PATH,
             "outliers": OUTLIERS_PATH,
-            "format_issues": FORMAT_PATH
+            "problemas_formato": FORMAT_PATH
         }
     }
 
     with open(SUMMARY_PATH, "w", encoding="utf-8") as file:
         json.dump(summary, file, indent=4, ensure_ascii=False)
 
-    print("TVEC profiling completed successfully.")
-    print(f"Input file: {input_path}")
-    print(f"Rows analyzed: {total_rows}")
-    print(f"Columns analyzed: {total_columns}")
-    print(f"Duplicate rows: {duplicate_rows}")
-    print(f"Columns with nulls: {summary['columns_with_nulls']}")
-    print(f"Reports saved in: {OUTPUT_DIR}")
+    print("Perfil TVEC generado.")
+    print(f"Archivo: {input_path}")
+    print(f"Filas: {total_rows} | Columnas: {total_columns}")
+    print(f"Filas duplicadas: {duplicate_rows}")
+    print(f"Columnas con nulos: {summary['columns_with_nulls']}")
+    print(f"Reportes en: {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":

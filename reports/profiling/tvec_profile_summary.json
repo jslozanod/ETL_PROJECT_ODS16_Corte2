@@ -1,15 +1,15 @@
 {
-    "source": "TVEC primary dataset",
+    "fuente": "Dataset principal TVEC",
     "input_path": "data/raw/tienda_estado_colombiano.csv",
     "total_rows": 160784,
     "total_columns": 22,
     "duplicate_rows": 0,
     "columns_with_nulls": 7,
-    "output_files": {
-        "null_analysis": "reports/profiling/tvec_nulls.csv",
-        "data_types": "reports/profiling/tvec_data_types.csv",
-        "duplicates": "reports/profiling/tvec_duplicates.csv",
+    "archivos_generados": {
+        "analisis_nulos": "reports/profiling/tvec_nulls.csv",
+        "tipos_de_datos": "reports/profiling/tvec_data_types.csv",
+        "duplicados": "reports/profiling/tvec_duplicates.csv",
         "outliers": "reports/profiling/tvec_outliers.csv",
-        "format_issues": "reports/profiling/tvec_format_issues.csv"
+        "problemas_formato": "reports/profiling/tvec_format_issues.csv"
     }
 }

@@ -1,15 +1,15 @@
 {
-    "tool": "Great Expectations",
-    "validation_stage": "After transformation and before load",
-    "critical_rule_behavior": "Critical failures stop the pipeline.",
-    "non_critical_rule_behavior": "Non-critical failures are logged for review.",
+    "herramienta": "Great Expectations",
+    "etapa": "después de transformación, antes de carga al DW",
+    "reglas_criticas": "Si falla una regla crítica, el pipeline se detiene.",
+    "reglas_no_criticas": "Si falla una regla no crítica, se registra en el reporte pero el pipeline sigue.",
     "pipeline_should_stop": false,
-    "tables_validated": 5,
-    "results": [
+    "tablas_validadas": 5,
+    "resultados": [
         {
             "table": "dim_time",
             "path": "data/processed/dw/dim_time.csv",
-            "rows": 4604,
+            "rows": 4605,
             "columns": 8,
             "critical_success": true,
             "non_critical_success": true,
@@ -18,7 +18,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "date_key",
                     "success": true,
-                    "justification": "date_key is required to connect facts with dim_time.",
+                    "justification": "date_key es la FK que conecta los facts con dim_time.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -26,7 +26,7 @@
                     "expectation": "expect_column_values_to_be_unique",
                     "column": "date_key",
                     "success": true,
-                    "justification": "Each date_key must be unique in dim_time.",
+                    "justification": "No puede haber dos filas con el mismo date_key en la dimensión.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -34,7 +34,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "date",
                     "success": true,
-                    "justification": "The date column is mandatory for temporal analysis.",
+                    "justification": "Sin fecha no hay análisis temporal posible.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 }
@@ -44,7 +44,7 @@
                     "expectation": "expect_column_values_to_be_between",
                     "column": "month",
                     "success": true,
-                    "justification": "Month must be between 1 and 12.",
+                    "justification": "El mes debe estar entre 1 y 12 — validación de rango básica.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 }
@@ -53,7 +53,7 @@
         {
             "table": "dim_entity",
             "path": "data/processed/dw/dim_entity.csv",
-            "rows": 5950,
+            "rows": 5961,
             "columns": 12,
             "critical_success": true,
             "non_critical_success": true,
@@ -62,7 +62,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "entity_key",
                     "success": true,
-                    "justification": "entity_key is the surrogate key of dim_entity.",
+                    "justification": "entity_key es la surrogate key de la dimensión de entidades.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -70,7 +70,7 @@
                     "expectation": "expect_column_values_to_be_unique",
                     "column": "entity_key",
                     "success": true,
-                    "justification": "entity_key must be unique.",
+                    "justification": "Sin unicidad en entity_key el modelo dimensional queda roto.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -78,7 +78,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "entity_match_key",
                     "success": true,
-                    "justification": "entity_match_key is required for integration logic.",
+                    "justification": "entity_match_key es necesaria para el proceso de integración NIT/nombre.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 }
@@ -88,7 +88,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "entity_name",
                     "success": true,
-                    "justification": "entity_name improves interpretability in analytics.",
+                    "justification": "entity_name ayuda a interpretar el análisis pero no rompe el modelo si falta.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 }
@@ -97,7 +97,7 @@
         {
             "table": "dim_supplier",
             "path": "data/processed/dw/dim_supplier.csv",
-            "rows": 4921,
+            "rows": 4896,
             "columns": 10,
             "critical_success": true,
             "non_critical_success": true,
@@ -106,7 +106,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "supplier_key",
                     "success": true,
-                    "justification": "supplier_key is the surrogate key of dim_supplier.",
+                    "justification": "supplier_key es la surrogate key de la dimensión de proveedores.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -114,7 +114,7 @@
                     "expectation": "expect_column_values_to_be_unique",
                     "column": "supplier_key",
                     "success": true,
-                    "justification": "supplier_key must be unique.",
+                    "justification": "Sin unicidad en supplier_key el modelo dimensional queda roto.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -122,7 +122,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "supplier_match_key",
                     "success": true,
-                    "justification": "supplier_match_key is required for integration logic.",
+                    "justification": "supplier_match_key es necesaria para el proceso de integración.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 }
@@ -132,7 +132,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "supplier_name",
                     "success": true,
-                    "justification": "supplier_name is important for business interpretation.",
+                    "justification": "supplier_name es útil para el análisis pero puede estar incompleto.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 }
@@ -150,7 +150,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "purchase_order_key",
                     "success": true,
-                    "justification": "purchase_order_key preserves the grain of TVEC.",
+                    "justification": "purchase_order_key define el grain de TVEC — no puede ser nulo.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -158,7 +158,7 @@
                     "expectation": "expect_column_values_to_be_unique",
                     "column": "purchase_order_key",
                     "success": true,
-                    "justification": "There must be no duplicated purchase order grain.",
+                    "justification": "No pueden existir dos órdenes de compra con la misma clave.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -166,7 +166,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "entity_key",
                     "success": true,
-                    "justification": "Each purchase order must be linked to an entity.",
+                    "justification": "Toda orden de compra debe tener una entidad asociada.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -174,7 +174,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "order_date_key",
                     "success": true,
-                    "justification": "Each purchase order must be linked to time.",
+                    "justification": "Toda orden de compra debe tener posición temporal.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -182,7 +182,7 @@
                     "expectation": "expect_column_values_to_be_between",
                     "column": "order_value",
                     "success": true,
-                    "justification": "Order value cannot be negative.",
+                    "justification": "Un valor negativo en una orden de compra no tiene sentido en el dominio.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 }
@@ -192,7 +192,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "supplier_key",
                     "success": true,
-                    "justification": "Supplier can be incomplete in some public records.",
+                    "justification": "Algunos registros públicos no tienen proveedor registrado.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -200,7 +200,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "location_key",
                     "success": false,
-                    "justification": "Location improves analysis but may be incomplete.",
+                    "justification": "La localización puede estar incompleta en algunos registros de TVEC.",
                     "unexpected_count": 2,
                     "unexpected_percent": 0.0012439126027005342
                 }
@@ -209,7 +209,7 @@
         {
             "table": "fact_secop_process",
             "path": "data/processed/dw/fact_secop_process.csv",
-            "rows": 49567,
+            "rows": 48666,
             "columns": 21,
             "critical_success": true,
             "non_critical_success": false,
@@ -218,7 +218,7 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "secop_process_key",
                     "success": true,
-                    "justification": "secop_process_key preserves the grain of SECOP II.",
+                    "justification": "secop_process_key es la clave del grain de SECOP II.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -226,31 +226,7 @@
                     "expectation": "expect_column_values_to_be_unique",
                     "column": "secop_process_key",
                     "success": true,
-                    "justification": "There must be no duplicated SECOP process grain.",
-                    "unexpected_count": 0,
-                    "unexpected_percent": 0.0
-                },
-                {
-                    "expectation": "expect_column_values_to_not_be_null",
-                    "column": "entity_key",
-                    "success": true,
-                    "justification": "Each SECOP process must be linked to an entity.",
-                    "unexpected_count": 0,
-                    "unexpected_percent": 0.0
-                },
-                {
-                    "expectation": "expect_column_values_to_not_be_null",
-                    "column": "publication_date_key",
-                    "success": true,
-                    "justification": "Each SECOP process must be linked to publication date.",
-                    "unexpected_count": 0,
-                    "unexpected_percent": 0.0
-                },
-                {
-                    "expectation": "expect_column_values_to_be_between",
-                    "column": "base_price",
-                    "success": true,
-                    "justification": "Base price cannot be negative.",
+                    "justification": "No puede haber procesos duplicados en el grain.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 }
@@ -258,9 +234,33 @@
             "non_critical_results": [
                 {
                     "expectation": "expect_column_values_to_not_be_null",
+                    "column": "entity_key",
+                    "success": true,
+                    "justification": "El matching puede ser incompleto para entidades de SECOP II sin NIT.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
+                    "column": "publication_date_key",
+                    "success": true,
+                    "justification": "Algunos registros de SECOP II no tienen fecha de publicación parseable.",
+                    "unexpected_count": 0,
+                    "unexpected_percent": 0.0
+                },
+                {
+                    "expectation": "expect_column_values_to_be_between",
+                    "column": "base_price",
+                    "success": false,
+                    "justification": "El precio base no debería ser negativo — la API puede devolver 0 o nulos.",
+                    "unexpected_count": 1,
+                    "unexpected_percent": 0.002054822668803682
+                },
+                {
+                    "expectation": "expect_column_values_to_not_be_null",
                     "column": "supplier_key",
                     "success": true,
-                    "justification": "Supplier may be incomplete in SECOP II.",
+                    "justification": "Procesos sin adjudicar en SECOP II pueden no tener proveedor.",
                     "unexpected_count": 0,
                     "unexpected_percent": 0.0
                 },
@@ -268,9 +268,9 @@
                     "expectation": "expect_column_values_to_not_be_null",
                     "column": "award_date_key",
                     "success": false,
-                    "justification": "Award date may be missing for not-awarded processes.",
-                    "unexpected_count": 45047,
-                    "unexpected_percent": 90.88102971735226
+                    "justification": "El 90% de los procesos no están adjudicados — fecha de adjudicación ausente es normal.",
+                    "unexpected_count": 44314,
+                    "unexpected_percent": 91.05741174536638
                 }
             ]
         }

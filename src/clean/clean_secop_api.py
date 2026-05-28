@@ -61,7 +61,7 @@ def get_text_columns(df):
 
 
 def clean_secop_api():
-    print("Starting SECOP II cleaning...")
+    print("Limpiando SECOP II...")
 
     os.makedirs("data/processed", exist_ok=True)
     os.makedirs("reports/validation", exist_ok=True)
@@ -119,7 +119,7 @@ def clean_secop_api():
     df.to_csv(OUTPUT_PATH, index=False, encoding="utf-8-sig")
 
     summary = {
-        "source": "SECOP II API",
+        "fuente": "API SECOP II",
         "input_path": INPUT_PATH,
         "output_path": OUTPUT_PATH,
         "initial_rows": int(initial_rows),
@@ -136,12 +136,10 @@ def clean_secop_api():
     with open(REPORT_PATH, "w", encoding="utf-8") as file:
         json.dump(summary, file, indent=4, ensure_ascii=False, default=str)
 
-    print("SECOP II cleaning completed successfully.")
-    print(f"Initial rows: {initial_rows}")
-    print(f"Final rows: {final_rows}")
-    print(f"Removed duplicate rows: {duplicate_rows_before}")
-    print(f"Clean file saved in: {OUTPUT_PATH}")
-    print(f"Cleaning summary saved in: {REPORT_PATH}")
+    print("SECOP II limpio.")
+    print(f"Filas entrada: {initial_rows} → salida: {final_rows}")
+    print(f"Duplicados eliminados: {duplicate_rows_before}")
+    print(f"Archivo limpio: {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,42 @@
+{
+    "expectation_suite_name": "dim_entity_suite",
+    "data_asset_type": null,
+    "meta": {
+        "great_expectations_version": "1.x",
+        "notes": "Suite de validación para dim_entity. Dimensión conformada: entidades públicas de TVEC y SECOP II integradas por entity_match_key (NIT estandarizado)."
+    },
+    "expectations": [
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "entity_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "entity_key es la clave sustituta. Debe estar presente en todas las filas para que los JOINs con las facts funcionen."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_unique",
+            "kwargs": { "column": "entity_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "No puede haber dos entidades con el mismo entity_key. Duplicados causarían multiplicación de filas en el análisis."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "entity_match_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "entity_match_key es la clave de negocio que integra TVEC y SECOP II. Sin ella no es posible la deduplicación de entidades."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "entity_name" },
+            "meta": {
+                "criticality": "non_critical",
+                "justification": "entity_name mejora la interpretabilidad en el dashboard. Puede estar incompleto en algunos registros públicos."
+            }
+        }
+    ]
+}

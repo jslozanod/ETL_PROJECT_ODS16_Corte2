@@ -22,8 +22,8 @@ with DAG(
             f"cd {PROJECT_DIR} && "
             "python -c \"from pathlib import Path; "
             "p=Path('data/raw/tienda_estado_colombiano.csv'); "
-            "assert p.exists(), 'TVEC source file not found'; "
-            "print(f'TVEC source found: {p}')\""
+            "assert p.exists(), 'Archivo TVEC no encontrado en data/raw/'; "
+            "print(f'Archivo TVEC encontrado: {p}')\""
         ),
     )
 

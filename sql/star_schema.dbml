@@ -1,0 +1,180 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// ETL ODS16 — Modelo Dimensional Star Schema
+// TVEC (Tienda Virtual) + SECOP II  |  Universidad Autónoma de Occidente  |  2026
+// ─────────────────────────────────────────────────────────────────────────────
+
+
+// ══════════════════════════════
+//  DIMENSIONES CONFORMADAS
+//  (comparten ambas fact tables)
+// ══════════════════════════════
+
+Table dim_time [note: "4 605 filas — grain: un dia calendario"] {
+  date_key    int         [pk, note: "YYYYMMDD — clave natural"]
+  date        date        [not null, unique]
+  year        smallint
+  quarter     smallint
+  month       smallint
+  month_name  varchar(20)
+  day         smallint
+  day_of_week smallint    [note: "1=lun 7=dom (ISO)"]
+}
+
+Table dim_entity [note: "5 961 filas — entidades publicas TVEC + SECOP II"] {
+  entity_key        serial  [pk]
+  entity_match_key  text    [not null, unique, note: "NIT estandarizado — clave de negocio"]
+  entity_nit        text
+  entity_name       text
+  entity_id         text
+  entity_sector     text
+  entity_branch     text
+  entity_order      text
+  entity_department text
+  entity_city       text
+  appears_in_tvec   boolean [default: false]
+  appears_in_secop  boolean [default: false]
+}
+
+Table dim_supplier [note: "4 896 filas — proveedores TVEC + SECOP II"] {
+  supplier_key               serial  [pk]
+  supplier_match_key         text    [not null, unique, note: "NIT estandarizado — clave de negocio"]
+  supplier_nit               text
+  supplier_name              text
+  supplier_code              text
+  supplier_economic_activity text
+  supplier_department        text
+  supplier_city              text
+  appears_in_tvec            boolean [default: false]
+  appears_in_secop           boolean [default: false]
+}
+
+Table dim_status [note: "15 filas — estados de ordenes y procesos"] {
+  status_key    serial      [pk]
+  status_name   text        [not null]
+  status_source varchar(20) [not null, note: "TVEC | SECOP II"]
+}
+
+Table dim_location [note: "2 815 filas — ciudades y departamentos Colombia"] {
+  location_key serial      [pk]
+  city         text
+  department   text
+  source       varchar(30) [note: "TVEC | SECOP_ENTITY | SECOP_SUPPLIER"]
+}
+
+
+// ══════════════════════════════
+//  DIMENSIONES EXCLUSIVAS TVEC
+// ══════════════════════════════
+
+Table dim_aggregation [note: "239 filas — tipo de agregacion (solo TVEC)"] {
+  aggregation_key  serial [pk]
+  aggregation_name text   [not null, unique]
+}
+
+
+// ══════════════════════════════
+//  DIMENSIONES EXCLUSIVAS SECOP II
+// ══════════════════════════════
+
+Table dim_contracting_modality [note: "47 filas — modalidad de contratacion (solo SECOP II)"] {
+  modality_key           serial [pk]
+  contracting_modality   text   [not null]
+  modality_justification text
+}
+
+Table dim_contract_type [note: "23 filas — tipo de contrato (solo SECOP II)"] {
+  contract_type_key serial [pk]
+  contract_type     text   [not null]
+  contract_subtype  text
+}
+
+
+// ══════════════════════════════
+//  TABLAS DE HECHOS
+// ══════════════════════════════
+
+Table fact_purchase_order [note: "160 783 filas — grain: una orden de compra TVEC"] {
+  purchase_order_key  text     [pk, note: "Clave de negocio TVEC"]
+  order_id            text
+  order_reference     text
+
+  // Llaves foraneas a dimensiones
+  order_date_key      int      [ref: > dim_time.date_key, note: "Fecha de la orden"]
+  expiration_date_key int      [ref: > dim_time.date_key, note: "Fecha de vencimiento"]
+  entity_key          int      [ref: > dim_entity.entity_key]
+  supplier_key        int      [ref: > dim_supplier.supplier_key]
+  status_key          int      [ref: > dim_status.status_key]
+  aggregation_key     int      [ref: > dim_aggregation.aggregation_key]
+  location_key        int      [ref: > dim_location.location_key]
+
+  // Atributos degenerados (filtrado rapido sin JOIN)
+  order_year          smallint
+  order_month         smallint
+  order_day           smallint
+
+  // Medidas
+  order_value         numeric(22,2) [note: "Valor de la orden en COP"]
+
+  // Banderas descriptivas
+  post_conflict       text
+  obligated_entity    text
+}
+
+Table fact_secop_process [note: "48 666 filas — grain: un proceso de contratacion SECOP II"] {
+  secop_process_key     text  [pk, note: "Clave de negocio SECOP II"]
+  process_id            text
+  process_reference     text
+
+  // Llaves foraneas a dimensiones
+  publication_date_key  int   [ref: > dim_time.date_key, note: "Fecha de publicacion"]
+  award_date_key        int   [ref: > dim_time.date_key, note: "Fecha adjudicacion — NULL en 91% de filas"]
+  entity_key            int   [ref: > dim_entity.entity_key]
+  supplier_key          int   [ref: > dim_supplier.supplier_key]
+  status_key            int   [ref: > dim_status.status_key]
+  entity_location_key   int   [ref: > dim_location.location_key, note: "Ubicacion de la entidad"]
+  supplier_location_key int   [ref: > dim_location.location_key, note: "Ubicacion del proveedor"]
+  modality_key          int   [ref: > dim_contracting_modality.modality_key]
+  contract_type_key     int   [ref: > dim_contract_type.contract_type_key]
+
+  // Atributos degenerados
+  publication_year      smallint
+  publication_month     smallint
+  publication_day       smallint
+
+  // Medidas
+  base_price    numeric(22,2) [note: "Precio base del proceso en COP"]
+  awarded_value numeric(22,2) [note: "Valor adjudicado en COP"]
+
+  // Atributos descriptivos del proceso
+  adjudicated   text
+  award_id      text
+  category_code text
+  process_url   text
+}
+
+
+// ══════════════════════════════
+//  GRUPOS VISUALES
+// ══════════════════════════════
+
+TableGroup "Dimensiones Conformadas" {
+  dim_time
+  dim_entity
+  dim_supplier
+  dim_status
+  dim_location
+}
+
+TableGroup "Solo TVEC" {
+  dim_aggregation
+}
+
+TableGroup "Solo SECOP II" {
+  dim_contracting_modality
+  dim_contract_type
+}
+
+TableGroup "Tablas de Hechos" {
+  fact_purchase_order
+  fact_secop_process
+}

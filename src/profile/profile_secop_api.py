@@ -68,7 +68,7 @@ def detect_format_issues(df):
 
 
 def profile_secop_api():
-    print("Starting SECOP II API profiling...")
+    print("Perfilando SECOP II...")
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -78,7 +78,7 @@ def profile_secop_api():
     total_columns = len(df.columns)
     duplicate_rows = df.duplicated().sum()
 
-    # Null analysis
+    # nulos por columna
     nulls_df = pd.DataFrame({
         "column": df.columns,
         "null_count": df.isna().sum().values,
@@ -87,7 +87,7 @@ def profile_secop_api():
 
     nulls_df.to_csv(NULLS_PATH, index=False, encoding="utf-8-sig")
 
-    # Data types
+    # tipos de datos y cardinalidad
     types_df = pd.DataFrame({
         "column": df.columns,
         "data_type": df.dtypes.astype(str).values,
@@ -96,11 +96,11 @@ def profile_secop_api():
 
     types_df.to_csv(TYPES_PATH, index=False, encoding="utf-8-sig")
 
-    # Duplicates
+    # filas duplicadas exactas
     duplicates_df = df[df.duplicated(keep=False)]
     duplicates_df.to_csv(DUPLICATES_PATH, index=False, encoding="utf-8-sig")
 
-    # Outliers in possible numeric money/value columns
+    # outliers en columnas numéricas de dinero
     possible_numeric_columns = [
         col for col in df.columns
         if any(word in col.lower() for word in ["valor", "precio", "cuantia", "cuant", "monto"])
@@ -109,36 +109,35 @@ def profile_secop_api():
     outliers_df = detect_outliers_iqr(df, possible_numeric_columns)
     outliers_df.to_csv(OUTLIERS_PATH, index=False, encoding="utf-8-sig")
 
-    # Inconsistent formatting
+    # problemas de formato en texto
     format_df = detect_format_issues(df)
     format_df.to_csv(FORMAT_PATH, index=False, encoding="utf-8-sig")
 
     summary = {
-        "source": "SECOP II API",
+        "fuente": "API SECOP II",
         "input_path": INPUT_PATH,
         "total_rows": int(total_rows),
         "total_columns": int(total_columns),
         "duplicate_rows": int(duplicate_rows),
         "columns_with_nulls": int((df.isna().sum() > 0).sum()),
-        "possible_numeric_columns_analyzed_for_outliers": possible_numeric_columns,
-        "output_files": {
-            "null_analysis": NULLS_PATH,
-            "data_types": TYPES_PATH,
-            "duplicates": DUPLICATES_PATH,
+        "columnas_numericas_analizadas_outliers": possible_numeric_columns,
+        "archivos_generados": {
+            "analisis_nulos": NULLS_PATH,
+            "tipos_de_datos": TYPES_PATH,
+            "duplicados": DUPLICATES_PATH,
             "outliers": OUTLIERS_PATH,
-            "format_issues": FORMAT_PATH
+            "problemas_formato": FORMAT_PATH
         }
     }
 
     with open(SUMMARY_PATH, "w", encoding="utf-8") as file:
         json.dump(summary, file, indent=4, ensure_ascii=False)
 
-    print("SECOP II API profiling completed successfully.")
-    print(f"Rows analyzed: {total_rows}")
-    print(f"Columns analyzed: {total_columns}")
-    print(f"Duplicate rows: {duplicate_rows}")
-    print(f"Columns with nulls: {summary['columns_with_nulls']}")
-    print(f"Reports saved in: {OUTPUT_DIR}")
+    print("Perfil SECOP II generado.")
+    print(f"Filas: {total_rows} | Columnas: {total_columns}")
+    print(f"Filas duplicadas: {duplicate_rows}")
+    print(f"Columnas con nulos: {summary['columns_with_nulls']}")
+    print(f"Reportes en: {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":

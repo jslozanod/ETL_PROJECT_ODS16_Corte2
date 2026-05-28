@@ -1,0 +1,74 @@
+# =============================================================================
+# great_expectations/great_expectations.yml
+# Configuración del proyecto Great Expectations
+# ETL ODS16 | Compras Públicas Colombia | Universidad Autónoma de Occidente
+#
+# NOTA IMPORTANTE:
+#   El pipeline usa mode="ephemeral" (sin archivos en disco), lo que significa
+#   que Great Expectations corre completamente en memoria durante la validación.
+#   Este archivo y las suites en expectations/ son la documentación explícita
+#   de las reglas que se aplican, para revisión y auditoría del proyecto.
+#
+#   Archivo de ejecución: src/validate/validate_with_gx.py
+# =============================================================================
+
+config_version: 3.0
+
+# Nombre del proyecto de datos
+datasources:
+  pandas_dw_source:
+    class_name: Datasource
+    module_name: great_expectations.datasource
+    execution_engine:
+      class_name: PandasExecutionEngine
+      module_name: great_expectations.execution_engine
+    data_connectors:
+      in_memory_connector:
+        class_name: RuntimeDataConnector
+        module_name: great_expectations.datasource.data_connector
+        batch_identifiers:
+          - table_name
+
+# Almacén de expectativas (modo ephemeral — sin persistencia en disco)
+stores:
+  expectations_store:
+    class_name: ExpectationsStore
+    store_backend:
+      class_name: InMemoryStoreBackend
+
+  validations_store:
+    class_name: ValidationsStore
+    store_backend:
+      class_name: InMemoryStoreBackend
+
+  checkpoint_store:
+    class_name: CheckpointStore
+    store_backend:
+      class_name: InMemoryStoreBackend
+
+  evaluation_parameter_store:
+    class_name: EvaluationParameterStore
+
+# Stores activos
+expectations_store_name: expectations_store
+validations_store_name: validations_store
+checkpoint_store_name: checkpoint_store
+evaluation_parameter_store_name: evaluation_parameter_store
+
+# Sin data docs (pipeline headless, los resultados van a JSON en reports/)
+data_docs_sites: {}
+
+# Tablas validadas y etapa del pipeline
+# Las validaciones ocurren DESPUÉS del transform y ANTES del load al DW
+# Ver: dags/etl_ods16_pipeline.py — task "validate_with_gx"
+#
+# Tablas:         Reglas críticas   Reglas no críticas
+#   dim_time           3                  1
+#   dim_entity         3                  1
+#   dim_supplier       3                  1
+#   fact_purchase_order 5                 2
+#   fact_secop_process  5                 2
+#
+# Comportamiento:
+#   - Falla crítica  → pipeline se detiene (raise Exception)
+#   - Falla no crítica → se registra en reports/validation/gx_validation_summary.json

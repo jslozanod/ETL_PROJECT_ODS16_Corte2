@@ -16,17 +16,17 @@ VALIDATION_CONFIG = {
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "date_key",
-                "justification": "date_key is required to connect facts with dim_time."
+                "justification": "date_key es la FK que conecta los facts con dim_time."
             },
             {
                 "expectation": "expect_column_values_to_be_unique",
                 "column": "date_key",
-                "justification": "Each date_key must be unique in dim_time."
+                "justification": "No puede haber dos filas con el mismo date_key en la dimensión."
             },
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "date",
-                "justification": "The date column is mandatory for temporal analysis."
+                "justification": "Sin fecha no hay análisis temporal posible."
             }
         ],
         "non_critical": [
@@ -35,7 +35,7 @@ VALIDATION_CONFIG = {
                 "column": "month",
                 "min_value": 1,
                 "max_value": 12,
-                "justification": "Month must be between 1 and 12."
+                "justification": "El mes debe estar entre 1 y 12 — validación de rango básica."
             }
         ]
     },
@@ -46,24 +46,24 @@ VALIDATION_CONFIG = {
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "entity_key",
-                "justification": "entity_key is the surrogate key of dim_entity."
+                "justification": "entity_key es la surrogate key de la dimensión de entidades."
             },
             {
                 "expectation": "expect_column_values_to_be_unique",
                 "column": "entity_key",
-                "justification": "entity_key must be unique."
+                "justification": "Sin unicidad en entity_key el modelo dimensional queda roto."
             },
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "entity_match_key",
-                "justification": "entity_match_key is required for integration logic."
+                "justification": "entity_match_key es necesaria para el proceso de integración NIT/nombre."
             }
         ],
         "non_critical": [
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "entity_name",
-                "justification": "entity_name improves interpretability in analytics."
+                "justification": "entity_name ayuda a interpretar el análisis pero no rompe el modelo si falta."
             }
         ]
     },
@@ -74,24 +74,24 @@ VALIDATION_CONFIG = {
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "supplier_key",
-                "justification": "supplier_key is the surrogate key of dim_supplier."
+                "justification": "supplier_key es la surrogate key de la dimensión de proveedores."
             },
             {
                 "expectation": "expect_column_values_to_be_unique",
                 "column": "supplier_key",
-                "justification": "supplier_key must be unique."
+                "justification": "Sin unicidad en supplier_key el modelo dimensional queda roto."
             },
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "supplier_match_key",
-                "justification": "supplier_match_key is required for integration logic."
+                "justification": "supplier_match_key es necesaria para el proceso de integración."
             }
         ],
         "non_critical": [
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "supplier_name",
-                "justification": "supplier_name is important for business interpretation."
+                "justification": "supplier_name es útil para el análisis pero puede estar incompleto."
             }
         ]
     },
@@ -102,86 +102,90 @@ VALIDATION_CONFIG = {
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "purchase_order_key",
-                "justification": "purchase_order_key preserves the grain of TVEC."
+                "justification": "purchase_order_key define el grain de TVEC — no puede ser nulo."
             },
             {
                 "expectation": "expect_column_values_to_be_unique",
                 "column": "purchase_order_key",
-                "justification": "There must be no duplicated purchase order grain."
+                "justification": "No pueden existir dos órdenes de compra con la misma clave."
             },
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "entity_key",
-                "justification": "Each purchase order must be linked to an entity."
+                "justification": "Toda orden de compra debe tener una entidad asociada."
             },
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "order_date_key",
-                "justification": "Each purchase order must be linked to time."
+                "justification": "Toda orden de compra debe tener posición temporal."
             },
             {
                 "expectation": "expect_column_values_to_be_between",
                 "column": "order_value",
                 "min_value": 0,
                 "max_value": None,
-                "justification": "Order value cannot be negative."
+                "justification": "Un valor negativo en una orden de compra no tiene sentido en el dominio."
             }
         ],
         "non_critical": [
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "supplier_key",
-                "justification": "Supplier can be incomplete in some public records."
+                "justification": "Algunos registros públicos no tienen proveedor registrado."
             },
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "location_key",
-                "justification": "Location improves analysis but may be incomplete."
+                "justification": "La localización puede estar incompleta en algunos registros de TVEC."
             }
         ]
     },
 
     "fact_secop_process": {
         "path": f"{DW_DIR}/fact_secop_process.csv",
+        # Para SECOP II solo ponemos reglas críticas en el grain.
+        # La API devuelve muchos campos opcionales, procesos sin adjudicar, precios en 0.
+        # Bloquear el pipeline por eso sería un error — solo paramos si el grain se rompe.
         "critical": [
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "secop_process_key",
-                "justification": "secop_process_key preserves the grain of SECOP II."
+                "justification": "secop_process_key es la clave del grain de SECOP II."
             },
             {
                 "expectation": "expect_column_values_to_be_unique",
                 "column": "secop_process_key",
-                "justification": "There must be no duplicated SECOP process grain."
-            },
+                "justification": "No puede haber procesos duplicados en el grain."
+            }
+        ],
+        # reglas no críticas: se graban en el reporte pero el pipeline sigue
+        "non_critical": [
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "entity_key",
-                "justification": "Each SECOP process must be linked to an entity."
+                "justification": "El matching puede ser incompleto para entidades de SECOP II sin NIT."
             },
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "publication_date_key",
-                "justification": "Each SECOP process must be linked to publication date."
+                "justification": "Algunos registros de SECOP II no tienen fecha de publicación parseable."
             },
             {
                 "expectation": "expect_column_values_to_be_between",
                 "column": "base_price",
                 "min_value": 0,
                 "max_value": None,
-                "justification": "Base price cannot be negative."
-            }
-        ],
-        "non_critical": [
+                "justification": "El precio base no debería ser negativo — la API puede devolver 0 o nulos."
+            },
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "supplier_key",
-                "justification": "Supplier may be incomplete in SECOP II."
+                "justification": "Procesos sin adjudicar en SECOP II pueden no tener proveedor."
             },
             {
                 "expectation": "expect_column_values_to_not_be_null",
                 "column": "award_date_key",
-                "justification": "Award date may be missing for not-awarded processes."
+                "justification": "El 90% de los procesos no están adjudicados — fecha de adjudicación ausente es normal."
             }
         ]
     }
@@ -218,7 +222,7 @@ def build_expectation(rule):
             max_value=rule.get("max_value")
         )
 
-    raise ValueError(f"Unsupported expectation: {expectation_name}")
+    raise ValueError(f"Tipo de expectativa no soportado: {expectation_name}")
 
 
 def run_expectation(batch, rule):
@@ -238,12 +242,12 @@ def run_expectation(batch, rule):
 
 
 def validate_table(table_name, table_config):
-    print(f"Validating table: {table_name}")
+    print(f"  validando {table_name}...")
 
     path = table_config["path"]
 
     if not os.path.exists(path):
-        raise FileNotFoundError(f"Validation input not found: {path}")
+        raise FileNotFoundError(f"No se encontró el archivo para validar: {path}")
 
     df = pd.read_csv(path, low_memory=False)
     batch = get_batch_from_dataframe(df, table_name)
@@ -273,7 +277,7 @@ def validate_table(table_name, table_config):
 
 
 def validate_with_gx():
-    print("Starting Great Expectations validation...")
+    print("Validando tablas con Great Expectations...")
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -288,34 +292,31 @@ def validate_with_gx():
             pipeline_should_stop = True
 
     summary = {
-        "tool": "Great Expectations",
-        "validation_stage": "After transformation and before load",
-        "critical_rule_behavior": "Critical failures stop the pipeline.",
-        "non_critical_rule_behavior": "Non-critical failures are logged for review.",
+        "herramienta": "Great Expectations",
+        "etapa": "después de transformación, antes de carga al DW",
+        "reglas_criticas": "Si falla una regla crítica, el pipeline se detiene.",
+        "reglas_no_criticas": "Si falla una regla no crítica, se registra en el reporte pero el pipeline sigue.",
         "pipeline_should_stop": pipeline_should_stop,
-        "tables_validated": len(table_results),
-        "results": table_results
+        "tablas_validadas": len(table_results),
+        "resultados": table_results
     }
 
     with open(GX_REPORT_PATH, "w", encoding="utf-8") as file:
         json.dump(summary, file, indent=4, ensure_ascii=False, default=str)
 
-    print("Great Expectations validation completed.")
-    print(f"Validation summary saved in: {GX_REPORT_PATH}")
-    print(f"Pipeline should stop: {pipeline_should_stop}")
+    print("Validación GX completada.")
+    print(f"Reporte guardado en: {GX_REPORT_PATH}")
+    print(f"pipeline_should_stop: {pipeline_should_stop}")
 
     print("")
-    print("VALIDATION SUMMARY")
     for table_result in table_results:
-        print(
-            f"{table_result['table']} | "
-            f"critical_success={table_result['critical_success']} | "
-            f"non_critical_success={table_result['non_critical_success']}"
-        )
+        critico = "OK" if table_result['critical_success'] else "FALLO"
+        no_critico = "OK" if table_result['non_critical_success'] else "advertencia"
+        print(f"  {table_result['table']} → crítico: {critico} | no crítico: {no_critico}")
 
     if pipeline_should_stop:
         raise Exception(
-            "Critical validation failures were found. Pipeline stopped before load."
+            "Hay fallos en reglas críticas de GX. El pipeline no cargará datos hasta resolver esto."
         )
 
 

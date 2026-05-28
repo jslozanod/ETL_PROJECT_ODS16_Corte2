@@ -1,0 +1,70 @@
+{
+    "expectation_suite_name": "fact_purchase_order_suite",
+    "data_asset_type": null,
+    "meta": {
+        "great_expectations_version": "1.x",
+        "notes": "Suite de validación para fact_purchase_order. Grain: una orden de compra TVEC. ~160 783 filas. Fuente: tienda_estado_colombiano.csv."
+    },
+    "expectations": [
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "purchase_order_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "purchase_order_key es la clave de negocio que identifica cada orden TVEC. Nulos indicarían pérdida del grain."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_unique",
+            "kwargs": { "column": "purchase_order_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "No puede haber dos filas con el mismo purchase_order_key. Duplicados indicarían un error en la transformación."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "entity_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "Cada orden de compra debe estar asociada a una entidad pública. Sin entity_key no es posible el análisis por entidad."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "order_date_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "Cada orden debe tener fecha de emisión para el análisis temporal. Sin este FK no se puede unir con dim_time."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_between",
+            "kwargs": {
+                "column": "order_value",
+                "min_value": 0,
+                "max_value": null
+            },
+            "meta": {
+                "criticality": "critical",
+                "justification": "El valor de la orden no puede ser negativo. Un valor negativo indica un error en el dataset fuente."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "supplier_key" },
+            "meta": {
+                "criticality": "non_critical",
+                "justification": "Algunos registros públicos TVEC no tienen proveedor especificado. Se tolera un % de nulos."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "location_key" },
+            "meta": {
+                "criticality": "non_critical",
+                "justification": "La ubicación mejora el análisis geográfico pero puede estar incompleta en registros históricos."
+            }
+        }
+    ]
+}

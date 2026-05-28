@@ -1,56 +1,56 @@
 {
-    "integration_strategy": "Conformed dimensions based on entity, supplier and time attributes. The project does not force a row-level merge because TVEC purchase orders and SECOP II processes have different business grains.",
+    "estrategia": "Dimensiones conformadas para entidad, proveedor y tiempo. No se hace merge a nivel de fila — TVEC y SECOP II tienen granos distintos.",
     "source_row_counts": {
         "tvec_rows": 160783,
-        "secop_rows": 49567
+        "secop_rows": 48666
     },
     "diagnostics": {
         "tvec_entity_nit_non_null": 150570,
-        "secop_entity_nit_non_null": 49567,
+        "secop_entity_nit_non_null": 48666,
         "tvec_supplier_nit_non_null": 128859,
-        "secop_supplier_nit_non_null": 1933,
+        "secop_supplier_nit_non_null": 2046,
         "tvec_unique_entity_nit": 1877,
-        "secop_unique_entity_nit": 4778,
+        "secop_unique_entity_nit": 4795,
         "tvec_unique_supplier_nit": 1128,
-        "secop_unique_supplier_nit": 1256,
+        "secop_unique_supplier_nit": 1353,
         "tvec_unique_entity_names": 2839,
-        "secop_unique_entity_names": 5030,
+        "secop_unique_entity_names": 5039,
         "tvec_unique_supplier_names": 1374,
-        "secop_unique_supplier_names": 3663
+        "secop_unique_supplier_names": 3638
     },
     "entity_integration": {
         "tvec_unique_entity_keys": 2391,
-        "secop_unique_entity_keys": 4778,
-        "matched_entity_keys": 1219,
-        "entity_match_rate_over_tvec": 50.98,
-        "entity_match_rate_over_secop": 25.51,
-        "matched_entity_names": 322,
-        "entity_name_match_rate_over_tvec": 11.34,
-        "entity_name_match_rate_over_secop": 6.4,
+        "secop_unique_entity_keys": 4795,
+        "matched_entity_keys": 1225,
+        "entity_match_rate_over_tvec": 51.23,
+        "entity_match_rate_over_secop": 25.55,
+        "matched_entity_names": 323,
+        "entity_name_match_rate_over_tvec": 11.38,
+        "entity_name_match_rate_over_secop": 6.41,
         "output_file": "data/staging/entity_integration_matches.csv"
     },
     "supplier_integration": {
         "tvec_unique_supplier_keys": 1353,
-        "secop_unique_supplier_keys": 3664,
+        "secop_unique_supplier_keys": 3639,
         "matched_supplier_keys": 96,
         "supplier_match_rate_over_tvec": 7.1,
-        "supplier_match_rate_over_secop": 2.62,
-        "matched_supplier_names": 103,
-        "supplier_name_match_rate_over_tvec": 7.5,
-        "supplier_name_match_rate_over_secop": 2.81,
+        "supplier_match_rate_over_secop": 2.64,
+        "matched_supplier_names": 91,
+        "supplier_name_match_rate_over_tvec": 6.62,
+        "supplier_name_match_rate_over_secop": 2.5,
         "output_file": "data/staging/supplier_integration_matches.csv"
     },
-    "design_decision": {
-        "reason": "A direct one-to-one merge was avoided because the two datasets represent different business events. TVEC is modeled at purchase order level, while SECOP II is modeled at contracting process level.",
-        "matching_priority": [
-            "NIT-based matching through entity_match_key and supplier_match_key",
-            "Normalized name matching as a diagnostic fallback",
-            "Temporal attributes used later through shared dim_time"
+    "decision_de_diseno": {
+        "razon": "No se hace merge directo porque TVEC está al nivel de orden de compra y SECOP II al nivel de proceso contractual — granos incompatibles.",
+        "prioridad_matching": [
+            "NIT normalizado via entity_match_key / supplier_match_key",
+            "Nombre normalizado como fallback cuando no hay NIT",
+            "Tiempo via dim_time compartida"
         ],
-        "modeling_impact": [
-            "Preserve fact_purchase_order for TVEC",
-            "Create fact_secop_process for SECOP II",
-            "Share conformed dimensions such as dim_entity, dim_supplier and dim_time"
+        "impacto_en_modelo": [
+            "fact_purchase_order para TVEC",
+            "fact_secop_process para SECOP II",
+            "Dimensiones conformadas: dim_entity, dim_supplier, dim_time"
         ]
     }
 }

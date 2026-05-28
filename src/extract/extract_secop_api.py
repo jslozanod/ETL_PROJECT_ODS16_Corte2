@@ -21,29 +21,26 @@ def extract_secop_api():
         "$limit": limit
     }
 
-    print("Extracting data from SECOP II API...")
+    print(f"Consultando API de SECOP II... ({limit} registros)")
     print(f"Endpoint: {endpoint}")
-    print(f"Limit: {limit}")
 
     response = requests.get(endpoint, params=params, timeout=60)
 
     if response.status_code != 200:
-        raise Exception(f"API request failed. Status code: {response.status_code}")
+        raise Exception(f"La API respondió con error {response.status_code}")
 
     data = response.json()
 
     if not data:
-        raise Exception("API returned no data.")
+        raise Exception("La API no devolvió datos, puede que el endpoint haya cambiado")
 
     df = pd.DataFrame(data)
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     df.to_csv(output_path, index=False, encoding="utf-8-sig")
 
-    print("SECOP II extraction completed successfully.")
-    print(f"Rows extracted: {len(df)}")
-    print(f"Columns extracted: {len(df.columns)}")
-    print(f"Saved file: {output_path}")
+    print(f"Listo. {len(df)} filas y {len(df.columns)} columnas extraídas")
+    print(f"Guardado en: {output_path}")
 
     return df
 

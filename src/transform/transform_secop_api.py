@@ -64,7 +64,7 @@ def coalesce_dates(df, candidates):
 
 
 def transform_secop_api():
-    print("Starting SECOP II transformation...")
+    print("Transformando SECOP II...")
 
     os.makedirs("data/staging", exist_ok=True)
     os.makedirs("reports/validation", exist_ok=True)
@@ -347,7 +347,7 @@ def transform_secop_api():
     transformed.to_csv(OUTPUT_PATH, index=False, encoding="utf-8-sig")
 
     summary = {
-        "source": "SECOP II API",
+        "fuente": "API SECOP II",
         "input_path": INPUT_PATH,
         "output_path": OUTPUT_PATH,
         "source_rows": int(source_rows),
@@ -366,17 +366,14 @@ def transform_secop_api():
     with open(REPORT_PATH, "w", encoding="utf-8") as file:
         json.dump(summary, file, indent=4, ensure_ascii=False, default=str)
 
-    print("SECOP II transformation completed successfully.")
-    print(f"Source rows: {source_rows}")
-    print(f"Final rows: {final_rows}")
-    print(f"Removed duplicates by secop_process_key: {before_dedup - final_rows}")
-    print(f"Removed rows missing publication_date: {removed_rows_missing_publication_date}")
-    print(f"Final columns: {len(transformed.columns)}")
-    print(f"Transformed file saved in: {OUTPUT_PATH}")
-    print(f"Transformation summary saved in: {REPORT_PATH}")
-    print("Mapped columns:")
+    print(f"SECOP II transformado. {source_rows} filas → {final_rows}")
+    print(f"Eliminados por publication_date nula: {removed_rows_missing_publication_date}")
+    print(f"Deduplicados por secop_process_key: {before_dedup - final_rows}")
+    print(f"Guardado en: {OUTPUT_PATH}")
+    # mapeo de columnas — para verificar que todo se mapeó correctamente
+    print("Mapeo de columnas:")
     for new_col, old_col in column_map.items():
-        print(f"  {new_col}: {old_col}")
+        print(f"  {new_col} <- {old_col}")
 
 
 if __name__ == "__main__":

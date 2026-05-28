@@ -41,7 +41,7 @@ def build_unique_dimension(df, key_col, keep_cols):
     temp[key_col] = valid_key_series(temp[key_col])
     temp = temp.dropna(subset=[key_col])
 
-    # This avoids many-to-many explosions in the merge.
+    # nos quedamos con una sola fila por clave — evita duplicados en el merge
     temp = (
         temp.sort_values(by=[key_col])
         .drop_duplicates(subset=[key_col], keep="first")
@@ -199,7 +199,7 @@ def count_unique_non_null(df, column):
 
 
 def integrate_sources():
-    print("Starting integration analysis between TVEC and SECOP II...")
+    print("Cruzando entidades y proveedores entre TVEC y SECOP II...")
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(REPORT_DIR, exist_ok=True)
@@ -207,14 +207,13 @@ def integrate_sources():
     tvec_df = read_csv(TVEC_PATH)
     secop_df = read_csv(SECOP_PATH)
 
-    print(f"TVEC rows: {len(tvec_df)}")
-    print(f"SECOP II rows: {len(secop_df)}")
+    print(f"TVEC: {len(tvec_df)} filas | SECOP II: {len(secop_df)} filas")
 
-    # Match by preferred integration key: NIT when available, otherwise normalized name.
+    # match principal por NIT; si no hay NIT usa el nombre normalizado
     tvec_entities, secop_entities, entity_matches = build_entity_integration(tvec_df, secop_df)
     tvec_suppliers, secop_suppliers, supplier_matches = build_supplier_integration(tvec_df, secop_df)
 
-    # Additional diagnostic matches by normalized names only.
+    # match adicional por nombre — solo para el reporte diagnóstico
     tvec_name_entities, secop_name_entities, entity_name_matches = build_name_based_entity_integration(tvec_df, secop_df)
     tvec_name_suppliers, secop_name_suppliers, supplier_name_matches = build_name_based_supplier_integration(tvec_df, secop_df)
 
@@ -233,10 +232,9 @@ def integrate_sources():
     supplier_name_match_count = len(supplier_name_matches)
 
     report = {
-        "integration_strategy": (
-            "Conformed dimensions based on entity, supplier and time attributes. "
-            "The project does not force a row-level merge because TVEC purchase orders "
-            "and SECOP II processes have different business grains."
+        "estrategia": (
+            "Dimensiones conformadas para entidad, proveedor y tiempo. "
+            "No se hace merge a nivel de fila — TVEC y SECOP II tienen granos distintos."
         ),
 
         "source_row_counts": {
@@ -283,21 +281,20 @@ def integrate_sources():
             "output_file": SUPPLIER_MATCHES_PATH
         },
 
-        "design_decision": {
-            "reason": (
-                "A direct one-to-one merge was avoided because the two datasets represent "
-                "different business events. TVEC is modeled at purchase order level, while "
-                "SECOP II is modeled at contracting process level."
+        "decision_de_diseno": {
+            "razon": (
+                "No se hace merge directo porque TVEC está al nivel de orden de compra "
+                "y SECOP II al nivel de proceso contractual — granos incompatibles."
             ),
-            "matching_priority": [
-                "NIT-based matching through entity_match_key and supplier_match_key",
-                "Normalized name matching as a diagnostic fallback",
-                "Temporal attributes used later through shared dim_time"
+            "prioridad_matching": [
+                "NIT normalizado via entity_match_key / supplier_match_key",
+                "Nombre normalizado como fallback cuando no hay NIT",
+                "Tiempo via dim_time compartida"
             ],
-            "modeling_impact": [
-                "Preserve fact_purchase_order for TVEC",
-                "Create fact_secop_process for SECOP II",
-                "Share conformed dimensions such as dim_entity, dim_supplier and dim_time"
+            "impacto_en_modelo": [
+                "fact_purchase_order para TVEC",
+                "fact_secop_process para SECOP II",
+                "Dimensiones conformadas: dim_entity, dim_supplier, dim_time"
             ]
         }
     }
@@ -305,33 +302,24 @@ def integrate_sources():
     with open(INTEGRATION_REPORT_PATH, "w", encoding="utf-8") as file:
         json.dump(report, file, indent=4, ensure_ascii=False)
 
-    print("Integration analysis completed successfully.")
+    print("Integración completada.")
     print("")
-    print("ENTITY INTEGRATION")
-    print(f"Unique TVEC entity keys: {tvec_entity_count}")
-    print(f"Unique SECOP entity keys: {secop_entity_count}")
-    print(f"Matched entity keys: {entity_match_count}")
-    print(f"Entity match rate over TVEC: {report['entity_integration']['entity_match_rate_over_tvec']}%")
-    print(f"Entity match rate over SECOP: {report['entity_integration']['entity_match_rate_over_secop']}%")
-    print(f"Matched entity names: {entity_name_match_count}")
+    print("Entidades:")
+    print(f"  TVEC: {tvec_entity_count} | SECOP: {secop_entity_count} | coincidencias: {entity_match_count}")
+    print(f"  tasa sobre TVEC: {report['entity_integration']['entity_match_rate_over_tvec']}%  |  sobre SECOP: {report['entity_integration']['entity_match_rate_over_secop']}%")
+    print(f"  coincidencias por nombre: {entity_name_match_count}")
     print("")
-    print("SUPPLIER INTEGRATION")
-    print(f"Unique TVEC supplier keys: {tvec_supplier_count}")
-    print(f"Unique SECOP supplier keys: {secop_supplier_count}")
-    print(f"Matched supplier keys: {supplier_match_count}")
-    print(f"Supplier match rate over TVEC: {report['supplier_integration']['supplier_match_rate_over_tvec']}%")
-    print(f"Supplier match rate over SECOP: {report['supplier_integration']['supplier_match_rate_over_secop']}%")
-    print(f"Matched supplier names: {supplier_name_match_count}")
+    print("Proveedores:")
+    print(f"  TVEC: {tvec_supplier_count} | SECOP: {secop_supplier_count} | coincidencias: {supplier_match_count}")
+    print(f"  tasa sobre TVEC: {report['supplier_integration']['supplier_match_rate_over_tvec']}%  |  sobre SECOP: {report['supplier_integration']['supplier_match_rate_over_secop']}%")
+    print(f"  coincidencias por nombre: {supplier_name_match_count}")
     print("")
-    print("DIAGNOSTICS")
-    print(f"TVEC supplier NIT non-null: {report['diagnostics']['tvec_supplier_nit_non_null']}")
-    print(f"SECOP supplier NIT non-null: {report['diagnostics']['secop_supplier_nit_non_null']}")
-    print(f"TVEC unique supplier names: {report['diagnostics']['tvec_unique_supplier_names']}")
-    print(f"SECOP unique supplier names: {report['diagnostics']['secop_unique_supplier_names']}")
+    print("Diagnóstico NITs:")
+    print(f"  NIT proveedor no nulo — TVEC: {report['diagnostics']['tvec_supplier_nit_non_null']} | SECOP: {report['diagnostics']['secop_supplier_nit_non_null']}")
+    print(f"  Nombres únicos proveedor — TVEC: {report['diagnostics']['tvec_unique_supplier_names']} | SECOP: {report['diagnostics']['secop_unique_supplier_names']}")
     print("")
-    print(f"Entity matches saved in: {ENTITY_MATCHES_PATH}")
-    print(f"Supplier matches saved in: {SUPPLIER_MATCHES_PATH}")
-    print(f"Integration report saved in: {INTEGRATION_REPORT_PATH}")
+    print(f"Matches guardados en: {ENTITY_MATCHES_PATH} y {SUPPLIER_MATCHES_PATH}")
+    print(f"Reporte: {INTEGRATION_REPORT_PATH}")
 
 
 if __name__ == "__main__":

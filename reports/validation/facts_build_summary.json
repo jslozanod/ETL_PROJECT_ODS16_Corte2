@@ -31,7 +31,7 @@
         }
     },
     "fact_secop_process": {
-        "rows": 49567,
+        "rows": 48666,
         "columns": 21,
         "duplicated_business_keys": 0,
         "nulls_by_column": {
@@ -39,7 +39,7 @@
             "process_id": 0,
             "process_reference": 0,
             "publication_date_key": 0,
-            "award_date_key": 45047,
+            "award_date_key": 44314,
             "entity_key": 0,
             "supplier_key": 0,
             "status_key": 0,
@@ -59,8 +59,8 @@
         }
     },
     "grain": {
-        "fact_purchase_order": "One row represents one TVEC purchase order.",
-        "fact_secop_process": "One row represents one SECOP II contracting process."
+        "fact_purchase_order": "Una fila = una orden de compra TVEC.",
+        "fact_secop_process": "Una fila = un proceso de contratación SECOP II."
     },
-    "design_decision": "The project builds two fact tables because TVEC and SECOP II have different business grains. Both facts share conformed dimensions such as entity, supplier, time, status and location."
+    "nota": "Dos facts separadas porque los granos son distintos. Las dimensiones conformadas (entity, supplier, time, location) las conectan."
 }

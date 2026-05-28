@@ -1,0 +1,46 @@
+{
+    "expectation_suite_name": "dim_time_suite",
+    "data_asset_type": null,
+    "meta": {
+        "great_expectations_version": "1.x",
+        "notes": "Suite de validación para dim_time. Grain: un día calendario. Fuente: fechas de TVEC + SECOP II."
+    },
+    "expectations": [
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "date_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "date_key es la clave primaria de dim_time. Sin ella no es posible unir la dimensión con las tablas de hechos."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_unique",
+            "kwargs": { "column": "date_key" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "Cada date_key debe identificar exactamente un día. Duplicados romperían los JOINs con las facts."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_not_be_null",
+            "kwargs": { "column": "date" },
+            "meta": {
+                "criticality": "critical",
+                "justification": "La columna date es obligatoria para análisis temporales y cálculo de periodos."
+            }
+        },
+        {
+            "expectation_type": "expect_column_values_to_be_between",
+            "kwargs": {
+                "column": "month",
+                "min_value": 1,
+                "max_value": 12
+            },
+            "meta": {
+                "criticality": "non_critical",
+                "justification": "El mes debe estar entre 1 y 12. Un valor fuera de rango indica un problema de parsing de fechas."
+            }
+        }
+    ]
+}

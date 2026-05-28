@@ -61,7 +61,7 @@ def load_table(engine, table_name, file_path):
 
 
 def load_dw():
-    print("Starting load into PostgreSQL Data Warehouse...")
+    print("Cargando tablas al Data Warehouse (PostgreSQL schema: dw)...")
 
     os.makedirs("reports/validation", exist_ok=True)
 
@@ -76,7 +76,7 @@ def load_dw():
         conn.execute(text(f"CREATE SCHEMA IF NOT EXISTS {SCHEMA_NAME};"))
 
     for table_name, file_path in TABLE_LOAD_ORDER:
-        print(f"Loading table: {table_name}")
+        print(f"  cargando {table_name}...")
         rows, cols = load_table(engine, table_name, file_path)
 
         summary["tables_loaded"][table_name] = {
@@ -88,11 +88,11 @@ def load_dw():
     with open(REPORT_PATH, "w", encoding="utf-8") as file:
         json.dump(summary, file, indent=4, ensure_ascii=False)
 
-    print("Data Warehouse load completed successfully.")
+    print("DW cargado correctamente.")
     print(f"Schema: {SCHEMA_NAME}")
     for table_name, info in summary["tables_loaded"].items():
-        print(f"{table_name}: {info['rows_loaded']} rows")
-    print(f"Load summary saved in: {REPORT_PATH}")
+        print(f"  {table_name}: {info['rows_loaded']} filas")
+    print(f"Resumen en: {REPORT_PATH}")
 
 
 if __name__ == "__main__":
